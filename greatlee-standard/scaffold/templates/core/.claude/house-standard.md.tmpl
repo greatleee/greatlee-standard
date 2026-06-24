@@ -188,7 +188,7 @@ bulletproof-react × FC/IS를 섞는 것과 같은 성격.)
 | **FC/IS** | 순도 | `domain/`=Functional Core(순수), 나머지=Imperative Shell(A10). |
 
 설계 판단의 근거:
-- 오케스트레이션 레이어를 `application/`으로 통일한 건 orbi의 `use_cases/` 같은 *우발적* 비대칭을
+- 오케스트레이션 레이어를 `application/`으로 통일한 건 `use_cases/`류의 *우발적* 비대칭을
   제거하기 위해서다.
 - ports를 단일 `ports.py`가 아니라 **포트당 파일**로 두는 이유: 작은 BC도 전면 폴더화해야
   일관성·diff 친화성이 초기 파일 수 증가를 상회한다.
@@ -215,7 +215,7 @@ ports/adapters, A9의 Shell).
 - **DTO validator에 도메인 불변식을 넣지 않는** 이유: 불변식은 도메인 sum type의 것(A10)이고
   Pydantic DTO에 두면 검증이 두 곳으로 갈린다. DTO↔도메인은 명시적 `from_domain`/`to_domain`로.
 - **ORM을 adapter 안에 격리**하는 이유: adapter 바깥(domain·application·api)이 ORM 객체를 보면
-  영속성 세부가 도메인으로 샌다. orbi·개인 프로젝트가 일치한 규칙("Domain never sees an ORM
+  영속성 세부가 도메인으로 샌다. 널리 합의된 규칙("Domain never sees an ORM
   object")이라 import-linter로 강제한다.
 - **어댑터가 Port를 상속하지 않고 구조적으로만 만족**하게 하는 이유: 명시 상속은 ABC에 공통 행위를
   붙이는 변질을 부르고 어댑터→ports import를 만든다. 밝은 선(import-linter 전면 차단 + composition
@@ -225,8 +225,8 @@ ports/adapters, A9의 Shell).
 
 ### A12. 경계 간 호출
 
-교과서 DDD가 복수의 정당한 패턴을 제시하는 지점이라(실증: orbi와 개인 프로젝트가 서로 다른 답을
-골랐다) 룰로 고정한다. 한 operation 내부의 쓰기·효과는 A13, 비동기 인프라는 A14.
+교과서 DDD가 복수의 정당한 패턴을 제시하는 지점이라 룰로 고정한다. 한 operation 내부의 쓰기·효과는
+A13, 비동기 인프라는 A14.
 
 **처음부터 BC를 분리하는** 이유: BC 경계가 곧 AI 에이전트의 병렬 작업 분할·쓰기 권한 범위가 된다
 (BE `<bc>/`, FE `features/<bc>/` = 1 BC, cross-BC 조합은 최상위 query operation·`app/routes`).
