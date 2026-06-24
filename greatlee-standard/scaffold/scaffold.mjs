@@ -32,7 +32,7 @@ export function deriveTokens(answers) {
     STANDARD_VERSION: answers.standardVersion || '0.0.0',
     FRONTEND: fe ? 'true' : 'false',
     MODULE_FRONTEND_DESIGN: fe && mods.frontend_design ? 'true' : 'false',
-    MODULE_CODEX_REVIEW: mods.codex_review ? 'true' : 'false',
+    MODULE_REVIEW: mods.review ? 'true' : 'false',
   };
 }
 
@@ -43,7 +43,7 @@ export function resolveGates(answers) {
   if (fe) gates.add('fe');
   const mods = answers.modules || {};
   if (fe && mods.frontend_design) gates.add('module:frontend_design');
-  if (mods.codex_review) gates.add('module:codex_review');
+  if (mods.review) gates.add('module:review');
   return gates;
 }
 

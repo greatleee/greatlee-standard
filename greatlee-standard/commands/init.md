@@ -42,7 +42,7 @@ Ask these five (everything else uses house-standard defaults). Accept defaults o
 2. **Backend path?** (default: `backend`) — language is Python (fixed).
 3. **Frontend?** (yes/no; if yes, **path?** default `frontend`).
 4. **(Only if frontend = yes) Adopt the `frontend_design` module?** (Tailwind + shadcn/ui).
-5. **codex review bot?** (recommended: yes) — generates `AGENTS.md`.
+5. **CodeRabbit review bot?** (recommended: yes) — generates `.coderabbit.yaml`.
 
 Note: the database is not asked — Postgres is assumed (A8 `timestamptz`, A11 SQLAlchemy).
 
@@ -54,7 +54,7 @@ ANSWERS='{
   "projectName": "binary-prediction",
   "paths": { "backend": "backend", "frontend": "frontend" },
   "frontend": true,
-  "modules": { "frontend_design": true, "codex_review": true }
+  "modules": { "frontend_design": true, "review": true }
 }'
 node "$SCAFFOLD" --target . --answers "$ANSWERS"      # config 외 전부
 node "$SETUP"    --target . --from-answers "$ANSWERS" || {

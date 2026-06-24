@@ -8,7 +8,7 @@
   "frontend": false,
   "modules": {
     "frontend_design": false,
-    "codex_review": false
+    "review": false
   },
   "gates": {
     "codegen": {

@@ -1,6 +1,6 @@
 ---
 name: pr-review-autofix
-description: Use when the user asks to automatically process, fix, and reply to bot review comments (codex, Copilot, etc.) on a GitHub PR — phrased as "리뷰 코멘트 처리해줘", "review comments 자동 처리", "fix the codex comments on PR N", or invoked as /pr-review-autofix <PR>. Fixes code and pushes, not just triage. Designed to be wrapped in /loop for repeated rounds.
+description: Use when the user asks to automatically process, fix, and reply to bot review comments (coderabbit, Copilot, etc.) on a GitHub PR — phrased as "리뷰 코멘트 처리해줘", "review comments 자동 처리", "fix the coderabbit comments on PR N", or invoked as /pr-review-autofix <PR>. Fixes code and pushes, not just triage. Designed to be wrapped in /loop for repeated rounds.
 ---
 
 # PR Review Autofix
@@ -13,7 +13,7 @@ caller's job (`/loop 15m /pr-review-autofix <PR>`).
 ## Arguments
 
 - `<PR>` (required): PR number. Stop and ask if missing.
-- `[bot]` (optional): reviewer bot login. Default: `codex`.
+- `[bot]` (optional): reviewer bot login. Default: `coderabbit`.
 
 ## Lead procedure
 

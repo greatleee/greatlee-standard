@@ -447,15 +447,15 @@ fake-only 갭이 없다. 실패 variant 전수 + property-based, MSW는 어댑�
 drift를 막는다.
 
 ### C13. 리뷰 우선순위 (양쪽 병합)
-정확성 > 보안 > 스펙 일치 > 유지보수성 > 스타일. **AGENTS.md에 인코딩**하고 별도 리뷰 봇을 미채택한
-이유는 AGENTS.md 하나로 충분하기 때문(orbi 방식). linter가 잡는 스타일·PR 무관 리팩토링·가상 미래
+정확성 > 보안 > 스펙 일치 > 유지보수성 > 스타일. **`.coderabbit.yaml`의 `path_instructions`에
+인코딩**해 리뷰 봇이 룰·근거를 인용하도록 한다. linter가 잡는 스타일·PR 무관 리팩토링·가상 미래
 요구·suppression 제안을 금지하는 건 리뷰 신호 대 잡음을 지키기 위해서다. **테스트 무결성(C12) 위반은
 정확성·보안과 같은 급의 하드 차단**이다.
 
 ### C14. pr-review-autofix 스킬 동봉
 플러그인이 `pr-review-autofix`를 동봉한다 — PR의 미해결 bot 리뷰 스레드를 수집해 유효한 지적은 수정,
 아닌 것은 반박하고 push 후 스레드별로 수정 SHA와 함께 한국어 회신한다(1회=1라운드, 반복은 `/loop`).
-유효성 판단은 C13 우선순위를 따른다. 의존: `gh` CLI, bot 리뷰어(기본 `codex`).
+유효성 판단은 C13 우선순위를 따른다. 의존: `gh` CLI, bot 리뷰어(기본 `coderabbit`).
 
 ### C15. 스펙·계약 절차 스킬 동봉 (rule=제약, skill=절차)
 규범(제약)은 rules에 살고(`spec-system.md`·`api-contracts.md`), 그 **절차**는 스킬로 분리해 동봉한다

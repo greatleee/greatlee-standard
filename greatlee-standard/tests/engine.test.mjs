@@ -29,7 +29,7 @@ test('deriveTokens: full answers produce all tokens incl boolean strings', () =>
     projectName: 'binary-prediction',
     paths: { backend: 'backend', frontend: 'frontend' },
     frontend: true,
-    modules: { frontend_design: true, codex_review: true },
+    modules: { frontend_design: true, review: true },
     standardVersion: '1.0.0',
   });
   assert.deepEqual(t, {
@@ -40,7 +40,7 @@ test('deriveTokens: full answers produce all tokens incl boolean strings', () =>
     STANDARD_VERSION: '1.0.0',
     FRONTEND: 'true',
     MODULE_FRONTEND_DESIGN: 'true',
-    MODULE_CODEX_REVIEW: 'true',
+    MODULE_REVIEW: 'true',
   });
 });
 
@@ -51,7 +51,7 @@ test('deriveTokens: defaults for paths and version; fe off zeroes module flags',
   assert.equal(t.STANDARD_VERSION, '0.0.0');
   assert.equal(t.FRONTEND, 'false');
   assert.equal(t.MODULE_FRONTEND_DESIGN, 'false');
-  assert.equal(t.MODULE_CODEX_REVIEW, 'false');
+  assert.equal(t.MODULE_REVIEW, 'false');
 });
 
 test('deriveTokens: frontend_design requires frontend (ignored when fe off)', () => {
@@ -78,16 +78,16 @@ test('resolveGates: be can be turned off explicitly', () => {
 });
 
 test('resolveGates: fe and both modules', () => {
-  const g = resolveGates({ projectName: 'x', frontend: true, modules: { frontend_design: true, codex_review: true } });
+  const g = resolveGates({ projectName: 'x', frontend: true, modules: { frontend_design: true, review: true } });
   assert.equal(g.has('fe'), true);
   assert.equal(g.has('module:frontend_design'), true);
-  assert.equal(g.has('module:codex_review'), true);
+  assert.equal(g.has('module:review'), true);
 });
 
-test('resolveGates: frontend_design needs fe; codex_review is fe-independent', () => {
-  const g = resolveGates({ projectName: 'x', frontend: false, modules: { frontend_design: true, codex_review: true } });
+test('resolveGates: frontend_design needs fe; review is fe-independent', () => {
+  const g = resolveGates({ projectName: 'x', frontend: false, modules: { frontend_design: true, review: true } });
   assert.equal(g.has('module:frontend_design'), false);
-  assert.equal(g.has('module:codex_review'), true);
+  assert.equal(g.has('module:review'), true);
 });
 
 import { substituteTokens } from '../scaffold/scaffold.mjs';

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://storage.googleapis.com/coderabbit_public_assets/schema.v2.json
+language: ko-KR
+tone_instructions: >-
+  Order findings blockers -> questions -> nits. Prioritize correctness and
+  test-integrity (hard blockers) > security > spec-conformance > maintainability >
+  style. Cite each finding by file:line and the specific rule file + section; do not
+  paraphrase the rule. Do NOT flag style a linter already catches (ruff/prettier/
+  eslint/mypy), never propose suppressions (eslint-disable / # noqa / type: ignore),
+  do not request refactors unrelated to the PR's purpose, hypothetical future
+  requirements, or docstrings when identifiers are already clear.
+reviews:
+  profile: assertive
+  path_instructions:
+    - path: "**/*"
+      instructions: >-
+        Consult the project conventions and their rationale while reviewing:
+        .claude/rules/*.md (common, apply to every file), .claude/rules/be/*.md
+        (backend), .claude/rules/fe/*.md (frontend), and .claude/house-standard.md
+        (rationale and anchors). Cite the specific rule file + section in each finding.
+        Test-integrity violations (.claude/rules/testing.md, C12) are hard blockers —
+        same severity as correctness and security.

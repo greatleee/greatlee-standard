@@ -53,6 +53,6 @@
   { "src": "module.frontend_design/src/styles/tokens.css.tmpl", "dest": "{{FE_PATH}}/src/styles/tokens.css", "gate": "module:frontend_design", "tokens": [] },
   { "src": "module.frontend_design/src/components/ui/.gitkeep.tmpl", "dest": "{{FE_PATH}}/src/components/ui/.gitkeep", "gate": "module:frontend_design", "tokens": [] },
   { "src": "module.frontend_design/.claude/rules/fe/frontend-design.md.tmpl", "dest": ".claude/rules/fe/frontend-design.md", "gate": "module:frontend_design", "tokens": ["FE_PATH"] },
-  { "src": "module.codex_review/AGENTS.md.tmpl", "dest": "AGENTS.md", "gate": "module:codex_review", "tokens": [] },
-  { "src": "module.codex_review/.claude/skills/pr-review-autofix/SKILL.md.tmpl", "dest": ".claude/skills/pr-review-autofix/SKILL.md", "gate": "module:codex_review", "tokens": [] }
+  { "src": "module.review/.coderabbit.yaml.tmpl", "dest": ".coderabbit.yaml", "gate": "module:review", "tokens": [] },
+  { "src": "module.review/.claude/skills/pr-review-autofix/SKILL.md.tmpl", "dest": ".claude/skills/pr-review-autofix/SKILL.md", "gate": "module:review", "tokens": [] }
 ]

@@ -27,7 +27,7 @@ test('configFromAnswers: full profile shape', () => {
   assert.equal(c.projectName, 'binary-prediction');
   assert.deepEqual(c.paths, { backend: 'backend', frontend: 'frontend' });
   assert.equal(c.frontend, true);
-  assert.deepEqual(c.modules, { frontend_design: true, codex_review: true });
+  assert.deepEqual(c.modules, { frontend_design: true, review: true });
   assert.deepEqual(c.gates, {
     codegen: { contract: 'openapi.json', regenerate: 'gen-contract', generated: ['**/_generated/**'] },
     lint: true, specFreshness: true,
@@ -37,7 +37,7 @@ test('configFromAnswers: full profile shape', () => {
 test('configFromAnswers: be-only profile shape', () => {
   const c = configFromAnswers(PROFILES['be-only'], { templatesDir });
   assert.equal(c.frontend, false);
-  assert.deepEqual(c.modules, { frontend_design: false, codex_review: false });
+  assert.deepEqual(c.modules, { frontend_design: false, review: false });
 });
 
 test('writeConfigFromAnswers writes canonical bytes', () => {
