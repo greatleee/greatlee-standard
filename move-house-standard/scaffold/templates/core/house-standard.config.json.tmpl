@@ -1,0 +1,24 @@
+{
+  "standardVersion": "{{STANDARD_VERSION}}",
+  "projectName": "{{PROJECT_NAME}}",
+  "paths": {
+    "backend": "{{BE_PATH}}",
+    "frontend": "{{FE_PATH}}"
+  },
+  "frontend": {{FRONTEND}},
+  "modules": {
+    "frontend_design": {{MODULE_FRONTEND_DESIGN}},
+    "codex_review": {{MODULE_CODEX_REVIEW}}
+  },
+  "gates": {
+    "codegen": {
+      "contract": "openapi.json",
+      "regenerate": "gen-contract",
+      "generated": [
+        "**/_generated/**"
+      ]
+    },
+    "lint": true,
+    "specFreshness": true
+  }
+}

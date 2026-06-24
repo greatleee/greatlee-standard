@@ -1,0 +1,25 @@
+/* Design tokens (C11). shadcn/ui reads these CSS variables. Mobile-first base. */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 9%;
+  --primary: 222 47% 31%;
+  --primary-foreground: 0 0% 98%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;
+  --border: 0 0% 90%;
+  --radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 0 0% 9%;
+    --foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+    --border: 0 0% 20%;
+  }
+}
+
+/* Body copy text-sm; numerals tabular by default (C11). */
+body { font-size: 0.875rem; }
+.tabular { font-variant-numeric: tabular-nums; }

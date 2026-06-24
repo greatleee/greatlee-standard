@@ -1,0 +1,24 @@
+[importlinter]
+root_package = binary_prediction
+
+# Add one layered contract per Bounded Context as BCs are created. The layer order encodes
+# the clean-architecture one-way dependency (api -> application -> {ports, adapters} -> domain),
+# and SQLAlchemy must stay confined to adapters (A11). Uncomment and adapt per BC:
+#
+# [importlinter:contract:<bc>-layers]
+# name = <bc> clean-architecture layers
+# type = layers
+# layers =
+#     binary_prediction.<bc>.api
+#     binary_prediction.<bc>.application
+#     binary_prediction.<bc>.adapters
+#     binary_prediction.<bc>.domain
+#
+# [importlinter:contract:<bc>-orm-confined]
+# name = <bc> domain/application/api must not import SQLAlchemy
+# type = forbidden
+# source_modules =
+#     binary_prediction.<bc>.domain
+#     binary_prediction.<bc>.application
+#     binary_prediction.<bc>.api
+# forbidden_modules = sqlalchemy

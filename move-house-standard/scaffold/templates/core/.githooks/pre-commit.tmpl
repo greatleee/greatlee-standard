@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# house-standard pre-commit gate — fast lanes. Emergency bypass: git commit --no-verify.
+set -e
+make lint typecheck test

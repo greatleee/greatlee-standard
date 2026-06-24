@@ -1,0 +1,3 @@
+# house-standard default spectral ruleset — OpenAPI best practices.
+# Host-tunable: add/override rules per project. See https://meta.stoplight.io/docs/spectral
+extends: ["spectral:oas"]

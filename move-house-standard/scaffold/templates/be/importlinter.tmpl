@@ -1,0 +1,24 @@
+[importlinter]
+root_package = {{PKG_NAME}}
+
+# Add one layered contract per Bounded Context as BCs are created. The layer order encodes
+# the clean-architecture one-way dependency (api -> application -> {ports, adapters} -> domain),
+# and SQLAlchemy must stay confined to adapters (A11). Uncomment and adapt per BC:
+#
+# [importlinter:contract:<bc>-layers]
+# name = <bc> clean-architecture layers
+# type = layers
+# layers =
+#     {{PKG_NAME}}.<bc>.api
+#     {{PKG_NAME}}.<bc>.application
+#     {{PKG_NAME}}.<bc>.adapters
+#     {{PKG_NAME}}.<bc>.domain
+#
+# [importlinter:contract:<bc>-orm-confined]
+# name = <bc> domain/application/api must not import SQLAlchemy
+# type = forbidden
+# source_modules =
+#     {{PKG_NAME}}.<bc>.domain
+#     {{PKG_NAME}}.<bc>.application
+#     {{PKG_NAME}}.<bc>.api
+# forbidden_modules = sqlalchemy

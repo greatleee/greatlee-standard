@@ -1,0 +1,13 @@
+{
+  "name": "move-house-standard-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "house-standard Claude Code plugin — /init scaffolder engine and tests",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "lint-manifest": "node scaffold/lint-manifest.mjs",
+    "golden-update": "node tests/update-golden.mjs"
+  }
+}

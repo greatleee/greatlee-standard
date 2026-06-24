@@ -1,0 +1,16 @@
+name: plugin-test
+on:
+  push: { paths: ['move-house-standard/**'] }
+  pull_request: { paths: ['move-house-standard/**'] }
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: move-house-standard } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: node scaffold/lint-manifest.mjs
+      - run: node --test

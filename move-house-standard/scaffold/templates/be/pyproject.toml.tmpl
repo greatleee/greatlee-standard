@@ -1,0 +1,39 @@
+[project]
+name = "{{PKG_NAME}}"
+version = "0.0.0"
+requires-python = ">=3.13"
+
+[project.optional-dependencies]
+dev = ["ruff", "mypy", "pytest", "hypothesis", "import-linter", "pydantic"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+preview = true
+
+[tool.ruff.lint]
+select = ["E","W","F","I","N","UP","B","C4","C90","SIM","S","T20","PT","SLF","PGH","PLR","PLE","PLC","ASYNC","RUF"]
+extend-select = ["PLC2701"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 6
+max-returns = 6
+max-statements = 50
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "PLR2004", "SLF001"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+disallow_any_explicit = true
+disallow_any_decorated = true
+warn_unused_ignores = true
+enable_error_code = ["ignore-without-code"]
+
+[tool.pytest.ini_options]
+testpaths = ["{{PKG_NAME}}"]
+python_files = ["test_*.py"]

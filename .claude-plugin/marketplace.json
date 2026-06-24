@@ -1,0 +1,11 @@
+{
+  "name": "move",
+  "owner": { "name": "move" },
+  "plugins": [
+    {
+      "name": "house-standard",
+      "source": "./move-house-standard",
+      "description": "Stamp house-standard guardrails into a new project via /init"
+    }
+  ]
+}

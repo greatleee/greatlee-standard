@@ -1,0 +1,23 @@
+{
+  "name": "binary_prediction-frontend",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "eslint": "^9",
+    "@eslint/js": "^9",
+    "typescript-eslint": "^8",
+    "eslint-plugin-import": "^2",
+    "eslint-config-prettier": "^9",
+    "eslint-plugin-check-file": "^2",
+    "prettier": "^3",
+    "vitest": "^2"
+  }
+}

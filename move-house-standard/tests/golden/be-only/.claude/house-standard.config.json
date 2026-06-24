@@ -1,0 +1,24 @@
+{
+  "standardVersion": "1.0.0",
+  "projectName": "binary-prediction",
+  "paths": {
+    "backend": "backend",
+    "frontend": "frontend"
+  },
+  "frontend": false,
+  "modules": {
+    "frontend_design": false,
+    "codex_review": false
+  },
+  "gates": {
+    "codegen": {
+      "contract": "openapi.json",
+      "regenerate": "gen-contract",
+      "generated": [
+        "**/_generated/**"
+      ]
+    },
+    "lint": true,
+    "specFreshness": true
+  }
+}
