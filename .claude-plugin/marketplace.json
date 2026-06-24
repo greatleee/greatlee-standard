@@ -1,10 +1,10 @@
 {
-  "name": "move",
-  "owner": { "name": "move" },
+  "name": "greatlee",
+  "owner": { "name": "greatlee" },
   "plugins": [
     {
-      "name": "house-standard",
-      "source": "./move-house-standard",
+      "name": "greatlee-standard",
+      "source": "./greatlee-standard",
       "description": "Stamp house-standard guardrails into a new project via /init"
     }
   ]

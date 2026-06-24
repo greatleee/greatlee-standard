@@ -1,13 +1,13 @@
 name: plugin-test
 on:
-  push: { paths: ['move-house-standard/**'] }
-  pull_request: { paths: ['move-house-standard/**'] }
+  push: { paths: ['greatlee-standard/**'] }
+  pull_request: { paths: ['greatlee-standard/**'] }
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: move-house-standard } }
+    defaults: { run: { working-directory: greatlee-standard } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -14,7 +14,7 @@ SCAFFOLD=""
 if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -f "${CLAUDE_PLUGIN_ROOT}/scaffold/scaffold.mjs" ]; then
   SCAFFOLD="${CLAUDE_PLUGIN_ROOT}/scaffold/scaffold.mjs"
 else
-  SCAFFOLD="$(find "$HOME/.claude" "$HOME/.config/claude" -type f -path '*house-standard/scaffold/scaffold.mjs' 2>/dev/null | head -n1)"
+  SCAFFOLD="$(find "$HOME/.claude" "$HOME/.config/claude" -type f -path '*-standard/scaffold/scaffold.mjs' 2>/dev/null | head -n1)"
 fi
 echo "engine: ${SCAFFOLD:-NOT FOUND}"
 SETUP="$(dirname "$SCAFFOLD")/setup.mjs"

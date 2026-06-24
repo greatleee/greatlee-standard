@@ -1,7 +1,7 @@
 {
-  "name": "house-standard",
+  "name": "greatlee-standard",
   "version": "1.0.0",
   "description": "Stamp house-standard guardrails into a new project via /init",
   "hooks": "./hooks/hooks.json",
-  "author": { "name": "move" }
+  "author": { "name": "greatlee" }
 }
